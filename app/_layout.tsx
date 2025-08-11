@@ -1,36 +1,45 @@
-import { Stack } from "expo-router";
-import { useFonts } from "expo-font";
-import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
-
-SplashScreen.preventAutoHideAsync();
-
-export default function RootLayout() {
-  const [loaded, error] = useFonts({
-
-    "Lato-Regular": require("../assets/fonts/static/Lato-Regular.ttf"),
-    "Lato-Bold": require("../assets/fonts/static/Lato-Bold.ttf"),
-    "Roboto-Regular": require("../assets/fonts/static/Roboto-Regular.ttf"),
-    "Roboto-Bold": require("../assets/fonts/static/Roboto-Bold.ttf"),
-    "Merriweather-Regular": require("../assets/fonts/static/Merriweather_24pt-Regular.ttf"),
-
-    "Inter-Variable": require("../assets/fonts/variable/Inter-VariableFont.ttf"),
-    "Raleway-Variable": require("../assets/fonts/variable/Raleway-VariableFont.ttf"),
-    "Nunito-Variable": require("../assets/fonts/variable/Nunito-VariableFont.ttf"),
-    "Mulish-Variable": require("../assets/fonts/variable/Mulish-VariableFont.ttf"),
-    "Manrope-Variable": require("../assets/fonts/variable/Manrope-VariableFont.ttf"),
-  });
-
-  useEffect(() => {
-    if (loaded || error != null) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded, error]);
-
-  if (!loaded && error == null) {
-    return null;
-  }
-
-  return <Stack />;
+export default function Layout() {
+  return (
+    <Tabs
+      screenOptions={{
+        headerStyle: { backgroundColor: "#0066cc" },
+        headerTintColor: "#fff",
+        headerTitleStyle: { fontWeight: "bold" },
+        tabBarActiveTintColor: "#0066cc",
+        tabBarInactiveTintColor: "#888",
+        tabBarStyle: { paddingBottom: 5, height: 60 },
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "Home",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="home" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="about"
+        options={{
+          title: "About",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="information-circle" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profil"
+        options={{
+          title: "Profil",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="person" size={size} color={color} />
+          ),
+        }}
+      />
+    </Tabs>
+  );
 }
